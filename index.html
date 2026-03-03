@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abinaya S | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <img src="assets/profile.jpg" class="profile-pic">
+
+        <h2>Abinaya S</h2>
+        <p class="role">Java & UI/UX Enthusiast</p>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#focus">Technical Focus</a>
+            <a href="#projects">Projects</a>
+            <a href="#blogs">Blogs</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h1>
+                Hello, I'm Abinaya 
+                <span class="wave">👋</span>
+                </h1>
+            <p>
+                I am a Computer Science student with strong foundational knowledge in 
+                Core Java, Object-Oriented Programming, and database concepts. 
+                I enjoy building structured and logical applications that follow 
+                clean coding practices.
+            </p>
+
+            <p>
+                Alongside backend fundamentals, I have a growing interest in UI/UX design 
+                and front-end development. I focus on creating simple, structured, 
+                and visually balanced interfaces that improve user experience.
+            </p>
+
+            <p>
+                My goal is to continuously strengthen both logical problem-solving 
+                and interface design skills while contributing meaningfully to 
+                real-world development projects.
+            </p>
+        </section>
+
+
+        <!-- TECHNICAL FOCUS -->
+        <section id="focus">
+            <h2>Technical Focus</h2>
+
+            <div class="card">
+                <h3>Core Java</h3>
+                <p>
+                    Strong understanding of Object-Oriented Programming principles 
+                    including abstraction, encapsulation, inheritance, and polymorphism. 
+                    Built academic projects applying structured logic and modular coding practices.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>UI & Frontend Basics</h3>
+                <p>
+                    Knowledge in HTML, CSS, and responsive layout design with attention 
+                    to spacing, alignment, typography, and usability. Interested in 
+                    building clean and user-friendly interfaces.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Database Fundamentals</h3>
+                <p>
+                    Basic experience working with MySQL including schema creation, 
+                    structured queries, and relational data handling concepts.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="card">
+                <h3>AI Content Generator</h3>
+                <p>
+                    Developed a web-based application integrating AI APIs to generate 
+                    automated content dynamically. Focused on structured UI layout 
+                    and logical backend flow.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Banking Management System</h3>
+                <p>
+                    Java-based console application implementing OOP concepts 
+                    to manage banking operations such as account creation, 
+                    transactions, and data handling.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- BLOGS -->
+        <section id="blogs">
+            <h2>Learning & Exploration</h2>
+
+            <div class="card">
+                <h3>Understanding OOP in Java</h3>
+                <p>
+                    Explored real-world implementation of abstraction, inheritance, 
+                    and polymorphism through structured examples and small applications.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Responsive Layout Design</h3>
+                <p>
+                    Practiced building responsive layouts using CSS Flexbox and 
+                    structured components to improve alignment and consistency.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <form class="contact-form"
+      action="https://formspree.io/f/mzdalygw"
+      method="POST"
+      id="contactForm">
+
+    <input type="text" name="name" placeholder="Your Name" required>
+
+    <input type="email" name="email" placeholder="Your Email" required>
+
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button type="submit" id="submitBtn">
+        <span class="btn-text">Send Message</span>
+        <span class="loader"></span>
+    </button>
+
+    <p class="success-message" id="successMessage">
+        ✨ Thank you! Your message has been sent successfully.
+    </p>
+
+</form>
+
+            <div class="social-links">
+    <a href="mailto:abinayas136@gmail.com" class="email">Email</a>
+    <a href="https://www.linkedin.com/in/abinaya-s-168585258/" target="_blank" class="linkedin">LinkedIn</a>
+    <a href="https://github.com/Abi395" target="_blank" class="github">GitHub</a>
+</div>
+        </section>
+
+    </main>
+</div>
+<script>
+const form = document.getElementById("contactForm");
+const button = document.getElementById("submitBtn");
+const successMessage = document.getElementById("successMessage");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    button.classList.add("loading");
+
+    const formData = new FormData(form);
+
+    const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+    });
+
+    button.classList.remove("loading");
+
+    if (response.ok) {
+        form.reset();
+        successMessage.style.display = "block";
+    } else {
+        alert("Oops! Something went wrong.");
+    }
+});
+</script>
+</body>
+</html>
